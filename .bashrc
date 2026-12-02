@@ -230,6 +230,7 @@ alias bt='bazel test --bes_backend='
 if [ -f /usr/bin/tmx2 ]; then
     alias tmux=tmx2
 fi
+alias tmux_jobs='"${HOME}/dotfiles/tmux_jobs.sh"'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
