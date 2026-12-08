@@ -170,8 +170,23 @@ vnoremap // y/\V<C-R>=escape(@",'/\')<CR><CR>
 " Custom Commands
 " ===========================================================================
 let mapleader="\\"
-" Map '\rr' to reload the .vimrc file.
-map <leader>rr :source ~/.vim/vimrc<CR>
+" Map '\rr' to reload vimrc and custom plugin/autoload scripts.
+" :source ~/.vim/vimrc runs outside the helper so redefining the helper does
+" not trigger E127 ("Cannot redefine function ...: It is in use").
+function! <SID>ReloadCustomScripts() abort
+	for l:script in glob('~/.vim/plugin/**/*.vim', 0, 1)
+		execute 'source ' . fnameescape(l:script)
+	endfor
+
+	for l:script in glob('~/.vim/autoload/**/*.vim', 0, 1)
+		if fnamemodify(l:script, ':t') !=# 'plug.vim'
+			execute 'source ' . fnameescape(l:script)
+		endif
+	endfor
+
+	echo 'Vim config reloaded'
+endfunction
+nnoremap <leader>rr :source ~/.vim/vimrc \| call <SID>ReloadCustomScripts()<CR>
 
 " Execute any pre-commit checks.
 " We need to save the file first because they act on the disk data, not the
